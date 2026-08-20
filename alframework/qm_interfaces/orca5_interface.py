@@ -162,7 +162,10 @@ class orcaGenerator():
         # sign: -1: force, +1, gradient
         outengrad = open(job_path + prefix + '.engrad','r').read()
         outlog = open(job_path + prefix + '.log','r').read()
-        outproperty = open(job_path + prefix + '_property.txt','r').read()
+        # ORCA 6 writes '<prefix>.property.txt'; older ORCA used '<prefix>_property.txt'.
+        _prop_dot = job_path + prefix + '.property.txt'
+        _prop_us = job_path + prefix + '_property.txt'
+        outproperty = open(_prop_dot if os.path.exists(_prop_dot) else _prop_us, 'r').read()
         
         reTOTALenergy = re.compile("The current total energy in Eh\n#\n([\s\S]+?)#")
         reSCFenergy = re.compile("SCF Energy:([\s\S]+?)\n")
